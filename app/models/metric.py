@@ -35,12 +35,18 @@ class MetricEvent(Base):
     __tablename__ = "metric_events"
     __table_args__ = (
         Index("ix_metric_events_batch_id", "batch_id"),
-        Index("ix_metric_events_name_recorded_at", "metric_name", "recorded_at"),
         Index(
-            "ix_metric_events_source_name_recorded_at",
+            "ix_metric_events_name_recorded_value",
+            "metric_name",
+            "recorded_at",
+            "value",
+        ),
+        Index(
+            "ix_metric_events_source_name_recorded_value",
             "source",
             "metric_name",
             "recorded_at",
+            "value",
         ),
     )
 
