@@ -30,7 +30,7 @@ async def ingest_batch(
         result = await service.ingest_batch(payload)
     except BatchSizeLimitError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=str(exc),
         ) from exc
 
@@ -67,7 +67,7 @@ async def list_ingested_events(
 ) -> PaginatedEventsResponse:
     if start_time is not None and end_time is not None and start_time > end_time:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="start_time must be earlier than or equal to end_time",
         )
 

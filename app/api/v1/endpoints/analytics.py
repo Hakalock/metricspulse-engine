@@ -18,7 +18,7 @@ router = APIRouter(prefix="/analytics", tags=["analytics"])
 def _validate_time_range(start_time: datetime | None, end_time: datetime | None) -> None:
     if start_time is not None and end_time is not None and start_time > end_time:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="start_time must be earlier than or equal to end_time",
         )
 
